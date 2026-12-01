@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Case Study 2: Revenue Sharing</title>
+<style>
+:root{color-scheme:light;--bg:#ffd9a8;--card:#fff0dc;--ink:#0a1a8c;--mute:#0a1a8c;--line:#0a1a8c;--acc:#0a1a8c;--accink:#fff3e0;--warn:#0a1a8c;--warnbg:#ffd9a3;--bad:#0a1a8c;--badbg:#fff3e0;--ok:#0a1a8c;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media not all{:root{color-scheme:dark;--bg:#14171d;--card:#1d222b;--ink:#e8e9ec;--mute:#9aa3b2;--line:#323946;--acc:#6fb0dd;--accink:#0d1a24;--warn:#f0b24d;--warnbg:#3a2d12;--bad:#ff8f86;--badbg:#401c19;--ok:#6fd0a0}}
+:root[data-theme="dark-disabled"]{color-scheme:dark;--bg:#14171d;--card:#1d222b;--ink:#e8e9ec;--mute:#9aa3b2;--line:#323946;--acc:#6fb0dd;--accink:#0d1a24;--warn:#f0b24d;--warnbg:#3a2d12;--bad:#ff8f86;--badbg:#401c19;--ok:#6fd0a0}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Georgia,"Times New Roman",serif}
+header{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);border-bottom:1px solid var(--line);z-index:5}
+.bar{max-width:760px;margin:0 auto;padding:10px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:14px}
+.prog{height:8px;background:var(--card)}.prog i{display:block;height:100%;background:var(--acc);transition:width .3s}
+#timer{font-variant-numeric:tabular-nums;font-weight:700;font-size:18px;padding:4px 12px;border:1px solid var(--line);border-radius:999px;background:var(--card)}
+#timer{border:2px solid var(--line)}#timer.low{border-width:4px}#timer.zero{background:var(--acc);color:var(--accink)}
+main{max-width:760px;margin:0 auto;padding:22px 18px 40px}
+h1{font-size:26px;line-height:1.25;margin:4px 0 18px}
+.screen{display:none}.screen.on{display:block}
+.alert{display:none;margin:0 0 18px;padding:12px 14px;border-radius:8px;background:var(--badbg);color:var(--bad);border:3px solid var(--bad);font:700 16px/1.45 system-ui,sans-serif}
+.alert.on{display:block}
+p{margin:0 0 1em}a{color:var(--acc)}ul{padding-left:1.2em}li{margin-bottom:.7em}
+.discuss{margin-top:26px;padding:18px;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--acc);border-radius:8px}
+.discuss h2{margin:0 0 12px;font:700 13px system-ui,sans-serif;letter-spacing:.12em;color:var(--acc)}
+.q{margin:0 0 .4em;font-weight:700}
+textarea,input[type=text]{width:100%;font:16px/1.5 system-ui,sans-serif;color:var(--ink);background:#fffaf2;border:2px solid var(--line);border-radius:6px;padding:10px}::placeholder{color:#4a55b0}
+textarea{min-height:100px;resize:vertical;margin-bottom:14px}
+textarea:focus,input:focus{outline:2px solid var(--acc);outline-offset:1px}
+nav{display:flex;justify-content:space-between;gap:12px;margin-top:28px;font-family:system-ui,sans-serif}
+button,.btn{font:600 16px system-ui,sans-serif;padding:11px 22px;border-radius:8px;border:1px solid var(--acc);background:var(--acc);color:var(--accink);cursor:pointer;text-decoration:none;display:inline-block}
+button.ghost{background:transparent;color:var(--acc)}button:disabled{opacity:.35;cursor:default}
+.final label{display:block;font:600 14px system-ui,sans-serif;margin:14px 0 6px}
+#sum{min-height:260px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+#msg{font:14px system-ui,sans-serif;color:var(--ok);margin-top:10px;min-height:1.2em}
+.small{font:14px/1.5 system-ui,sans-serif;color:var(--mute)}
+.article{background:var(--card);border:2px solid var(--line);border-radius:8px;padding:6px 18px;margin:0 0 1em}.article h3{margin:.8em 0 .2em;font-size:19px;line-height:1.3}.article .by{font:14px/1.5 system-ui,sans-serif;margin:0 0 1em}
+</style>
+</head>
+<body>
+<header>
+  <div class="bar"><span id="pos">Screen 1 of 7</span><span id="timer" aria-label="Time remaining on this screen">5:00</span></div>
+  <div class="prog"><i id="pb"></i></div>
+</header>
+<main>
+<h1>Case Study 2: Revenue Sharing</h1>
+<div class="alert" id="alert" role="alert">⏰ Time’s up for this screen. Begin to finalize your thoughts and move on to the next screen.</div>
+
+<section class="screen on">
+<p><strong>Instructions:</strong> Working in groups, read through the case study, answering the questions briefly as you go (in 1–3 sentences at most). Send through your notes to the instructor at the end.</p>
+</section>
+
+<section class="screen">
+<p>In 2010, Kenya passed a new constitution. There had long been a push for political change in the country, but it was accelerated by the election violence of 2007-8. As a result of that conflict, political leaders agreed to hold a referendum on a new constitution that would address long-standing grievances about the distribution of power and resources in the country.</p><p>Among other changes, the 2010 constitution created 47 counties which would have their own local legislatures, governors and budgets. Although the new system stopped short of a fully federalist one (in which subnational governments would have sovereignty), it did devolve important powers to raise and spend revenue, and deliver services.</p>
+</section>
+
+<section class="screen">
+<p>As in most countries with significant devolution/decentralization, there was a need to determine how to share resources across local governments. This problem arises because regional inequalities and limited local revenue raising lead to an imbalance in how much local governments can raise relative to what they are expected to deliver. For example, a poor region will have relatively little local revenue, but be expected to deliver the same health and education services as a richer region. Unless all taxing powers are fully devolved (and even if they were), the poorer region will need to receive transfers from the central government to pay for part of what it does.</p><p>Generally, certain tax powers and the ability to take on debt remain at the central level, as it is not efficient to devolve them. To take one example, if different states or counties have different income tax levels, then richer people may move to the region with lower taxes, leading all regions to lower tax rates. If the income tax is centralized, this will not happen (though rich people could leave the country).</p>
+<div class="discuss" id="d2"><h2>DISCUSS</h2></div>
+</section>
+
+<section class="screen">
+<p>Sharing resources is one of the most political and fraught decisions that government have to make. Making those decisions public and transparent and reducing the discretion involved were key goals of the 2010 constitution. Improving the legitimacy of revenue sharing was one reason for creating a second house of parliament, the Senate, to represent the interests of the counties, and an independent agency, the Commission on Revenue Allocation (CRA), to propose a fair and transparent distribution. This functions similarly to India’s <a href="https://fincomindia.nic.in/" target="_blank" rel="noopener">Finance Commission</a>. The Kenyan constitution required public views to be taken into account in the process of determining the revenue sharing formula as well.</p>
+<div class="discuss" id="d3"><h2>DISCUSS</h2></div>
+</section>
+
+<section class="screen">
+<p>On paper, it makes sense to create institutions and processes that are open and inclusive to address questions of how to share resources across the country. But how do you actually do this if it has never been done before? The Commission on Revenue Allocation did a few things that made sense as a starting point. First, they tried to collect some data on inequalities in Kenya. Then they tried looking at other countries, like India and Ethiopia, that had revenue sharing schemes. Third, they consulted with politicians and eventually they organized some consultations with the public too to understand what they wanted.</p><p>These were good steps, but IBP Kenya thought that the CRA made some mistakes. First, they didn’t fully understand or think through some of the challenges of creating a new formula. The next screen shows some of the steps they took. Why do you think IBP Kenya might have disagreed with these actions?</p>
+</section>
+
+<section class="screen">
+
+<div class="discuss" id="d5"><h2>DISCUSS</h2></div>
+</section>
+
+<section class="screen">
+<p>Here are some of the objections raised by IBP Kenya.</p><ul><li>CRA didn’t pay enough attention to making sure that people did not lose access to services they already had when resources were redistributed. While some parts of the country were better off than others, IBPK did not think people should be made worse off to make others better off. Instead, some areas could be maintained at their current levels, while other areas caught up.</li><li>CRA did not look at the best or most relevant data. They looked at things like population and poverty, but not at the actual need for health or agriculture services. But resources are to deliver services, so they should be based on the need for or demand for those services.</li><li>CRA did not give enough information to members of the public to give meaningful feedback during consultations. Asking members of the public about weights for individual variables in a formula is not something that can be answered meaningfully, even by sophisticated analysts.</li></ul>
+</section>
+
+<section class="screen">
+<p>IBPK gave recommendations on technical aspects of the formula, but also focused on the problem of how to bring the public into the discussion. They believed that policy change required changes in public views, more public engagement and better data about existing needs.</p><p>But what would it take to get the public meaningfully involved in revenue sharing conversations?</p>
+<div class="discuss" id="d7"><h2>DISCUSS</h2></div>
+</section>
+
+<section class="screen final">
+<h2 style="margin-top:0">Review and send your notes</h2>
+<p>Add your name, check your notes below, then send them to your instructor.</p>
+<label for="nm">Your name</label>
+<input type="text" id="nm" autocomplete="name" placeholder="First and last name">
+<label for="sum">Your notes</label>
+<textarea id="sum" readonly></textarea>
+<div class="row">
+  <a class="btn" id="mail" href="#" target="_blank" rel="noopener">✉️ Email my notes to my instructor</a>
+  <button class="ghost" id="copy" type="button">Copy notes</button>
+</div>
+<div id="msg" role="status"></div>
+<p class="small">The email button opens a draft in your email app, already addressed. You need to press Send yourself. If nothing opens, use “Copy notes” and email them to <span id="em"></span>.</p>
+</section>
+
+<nav>
+  <button id="back" class="ghost" type="button">← Back</button>
+  <button id="next" type="button">Next →</button>
+</nav>
+</main>
+
+<script>
+(function(){
+var INSTRUCTOR_EMAIL="jasonlakin@snuchennai.edu.in";
+var SUBJECT="Case Study 2 notes";
+var DUR=[0, 180, 600, 600, 180, 600, 180, 600], TITLE="Case Study 2: Revenue Sharing";
+var PROMPTS=[
+ {"k": "s2a", "sc": 2, "q": "What challenges might arise when thinking about how to share resources across states or counties in a country with a federal or decentralized system?"},
+ {"k": "s3a", "sc": 3, "q": "Suppose you were in charge of the CRA and this was your first time developing a revenue sharing formula. What steps might you take to produce a formula?"},
+ {"k": "s3b", "sc": 3, "q": "How can the public be involved in a process like this?"},
+ {"k": "s3c", "sc": 3, "q": "What would make such a process meaningful?"},
+ {"k": "s5a", "sc": 5, "q": "What might be wrong with these approaches?", "h": "<ul><li>CRA proposed to allocate funds according to a new formula, but did not look at the cost of maintaining existing services in each county.</li><li>CRA proposed to look at county population and county poverty rates, and to allocate each county a large equal share as well.</li><li>CRA asked the public questions like: “CRA proposes to put a weight of 45 percent on population. Do you think the weight should be higher or lower or is that the right weight?”</li></ul>"},
+ {"k": "s7a", "sc": 7, "q": "How would you get the public involved in a complex topic like this one?"}
+];
+var $=function(i){return document.getElementById(i)};
+var screens=[].slice.call(document.querySelectorAll(".screen"));
+var N=screens.length, LAST=N-1, cur=0;
+var left=DUR.slice();
+var notes={}, name="";
+try{var s=JSON.parse(localStorage.getItem("cs2v2")||"{}");notes=s.n||{};name=s.name||"";}catch(e){}
+function save(){try{localStorage.setItem("cs2v2",JSON.stringify({n:notes,name:name}))}catch(e){}}
+
+PROMPTS.forEach(function(p){
+  var box=$("d"+p.sc);
+  var q=document.createElement("p");q.className="q";q.textContent=p.q;
+  var t=document.createElement("textarea");t.placeholder="Type your notes here…";t.setAttribute("aria-label",p.q);
+  t.value=notes[p.k]||"";
+  t.addEventListener("input",function(){notes[p.k]=t.value;save();});
+  box.appendChild(q);if(p.h){var hd=document.createElement("div");hd.innerHTML=p.h;box.appendChild(hd);}box.appendChild(t);
+});
+$("nm").value=name;
+$("nm").addEventListener("input",function(){name=$("nm").value;save();build();});
+$("em").textContent=INSTRUCTOR_EMAIL;
+
+function build(){
+  var out=TITLE+"\nStudent: "+(name||"(name not entered)")+"\n";
+  PROMPTS.forEach(function(p){
+    out+="\nScreen "+p.sc+" – "+p.q+"\n"+((notes[p.k]||"").trim()||"(no notes)")+"\n";
+  });
+  $("sum").value=out;
+  $("mail").href="mailto:"+INSTRUCTOR_EMAIL+"?subject="+encodeURIComponent(SUBJECT+(name?" – "+name:""))+"&body="+encodeURIComponent(out);
+}
+
+function fmt(s){return Math.floor(s/60)+":"+("0"+(s%60)).slice(-2)}
+function paint(){
+  var t=$("timer");
+  if(!DUR[cur]){t.style.display="none";$("alert").classList.remove("on");return;}
+  t.style.display="";
+  var r=Math.ceil(left[cur]);
+  t.textContent=fmt(r);
+  t.className=r<=0?"zero":(r<=60?"low":"");
+  $("alert").classList.toggle("on",r<=0);
+}
+function show(i){
+  cur=i;
+  screens.forEach(function(s,j){s.classList.toggle("on",j===i)});
+  $("pos").textContent=i===LAST?"Send your notes":"Screen "+i+" of "+(LAST-1);
+  $("pb").style.width=((i+1)/N*100)+"%";
+  $("back").disabled=i===0;
+  $("next").style.display=i===LAST?"none":"";
+  if(i===LAST)build();
+  paint();
+  window.scrollTo(0,0);
+}
+$("next").onclick=function(){if(cur<LAST)show(cur+1)};
+$("back").onclick=function(){if(cur>0)show(cur-1)};
+
+var last=Date.now();
+setInterval(function(){
+  var now=Date.now(),d=(now-last)/1000;last=now;
+  if(cur<LAST&&left[cur]>0){left[cur]=Math.max(0,left[cur]-d);}
+  paint();
+},250);
+
+$("copy").onclick=function(){
+  var txt=$("sum").value,ok=function(){$("msg").textContent="Copied. Paste it into an email to "+INSTRUCTOR_EMAIL+"."};
+  function fb(){try{$("sum").removeAttribute("readonly");$("sum").select();document.execCommand("copy");$("sum").setAttribute("readonly","");ok();}catch(e){$("msg").textContent="Select the text above and copy it manually."}}
+  try{navigator.clipboard.writeText(txt).then(ok,fb)}catch(e){fb()}
+};
+show(0);
+})();
+</script>
+</body>
+</html>

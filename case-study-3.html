@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Case Study 3: Media Matters</title>
+<style>
+:root{color-scheme:light;--bg:#ffd9a8;--card:#fff0dc;--ink:#0a1a8c;--mute:#0a1a8c;--line:#0a1a8c;--acc:#0a1a8c;--accink:#fff3e0;--warn:#0a1a8c;--warnbg:#ffd9a3;--bad:#0a1a8c;--badbg:#fff3e0;--ok:#0a1a8c;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media not all{:root{color-scheme:dark;--bg:#14171d;--card:#1d222b;--ink:#e8e9ec;--mute:#9aa3b2;--line:#323946;--acc:#6fb0dd;--accink:#0d1a24;--warn:#f0b24d;--warnbg:#3a2d12;--bad:#ff8f86;--badbg:#401c19;--ok:#6fd0a0}}
+:root[data-theme="dark-disabled"]{color-scheme:dark;--bg:#14171d;--card:#1d222b;--ink:#e8e9ec;--mute:#9aa3b2;--line:#323946;--acc:#6fb0dd;--accink:#0d1a24;--warn:#f0b24d;--warnbg:#3a2d12;--bad:#ff8f86;--badbg:#401c19;--ok:#6fd0a0}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Georgia,"Times New Roman",serif}
+header{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);border-bottom:1px solid var(--line);z-index:5}
+.bar{max-width:760px;margin:0 auto;padding:10px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:14px}
+.prog{height:8px;background:var(--card)}.prog i{display:block;height:100%;background:var(--acc);transition:width .3s}
+#timer{font-variant-numeric:tabular-nums;font-weight:700;font-size:18px;padding:4px 12px;border:1px solid var(--line);border-radius:999px;background:var(--card)}
+#timer{border:2px solid var(--line)}#timer.low{border-width:4px}#timer.zero{background:var(--acc);color:var(--accink)}
+main{max-width:760px;margin:0 auto;padding:22px 18px 40px}
+h1{font-size:26px;line-height:1.25;margin:4px 0 18px}
+.screen{display:none}.screen.on{display:block}
+.alert{display:none;margin:0 0 18px;padding:12px 14px;border-radius:8px;background:var(--badbg);color:var(--bad);border:3px solid var(--bad);font:700 16px/1.45 system-ui,sans-serif}
+.alert.on{display:block}
+p{margin:0 0 1em}a{color:var(--acc)}ul{padding-left:1.2em}li{margin-bottom:.7em}
+.discuss{margin-top:26px;padding:18px;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--acc);border-radius:8px}
+.discuss h2{margin:0 0 12px;font:700 13px system-ui,sans-serif;letter-spacing:.12em;color:var(--acc)}
+.q{margin:0 0 .4em;font-weight:700}
+textarea,input[type=text]{width:100%;font:16px/1.5 system-ui,sans-serif;color:var(--ink);background:#fffaf2;border:2px solid var(--line);border-radius:6px;padding:10px}::placeholder{color:#4a55b0}
+textarea{min-height:100px;resize:vertical;margin-bottom:14px}
+textarea:focus,input:focus{outline:2px solid var(--acc);outline-offset:1px}
+nav{display:flex;justify-content:space-between;gap:12px;margin-top:28px;font-family:system-ui,sans-serif}
+button,.btn{font:600 16px system-ui,sans-serif;padding:11px 22px;border-radius:8px;border:1px solid var(--acc);background:var(--acc);color:var(--accink);cursor:pointer;text-decoration:none;display:inline-block}
+button.ghost{background:transparent;color:var(--acc)}button:disabled{opacity:.35;cursor:default}
+.final label{display:block;font:600 14px system-ui,sans-serif;margin:14px 0 6px}
+#sum{min-height:260px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+#msg{font:14px system-ui,sans-serif;color:var(--ok);margin-top:10px;min-height:1.2em}
+.small{font:14px/1.5 system-ui,sans-serif;color:var(--mute)}
+.article{background:var(--card);border:2px solid var(--line);border-radius:8px;padding:6px 18px;margin:0 0 1em}.article h3{margin:.8em 0 .2em;font-size:19px;line-height:1.3}.article .by{font:14px/1.5 system-ui,sans-serif;margin:0 0 1em}
+</style>
+</head>
+<body>
+<header>
+  <div class="bar"><span id="pos">Screen 1 of 7</span><span id="timer" aria-label="Time remaining on this screen">5:00</span></div>
+  <div class="prog"><i id="pb"></i></div>
+</header>
+<main>
+<h1>Case Study 3: Media Matters</h1>
+<div class="alert" id="alert" role="alert">⏰ Time’s up for this screen. Begin to finalize your thoughts and move on to the next screen.</div>
+
+<section class="screen on">
+<p><strong>Instructions:</strong> Working in groups, read through the case study, answering the questions briefly as you go (in 1–3 sentences at most). Send through your notes to the instructor at the end.</p>
+</section>
+
+<section class="screen">
+<p>Democratic theory rests on the idea that citizens can make their voices heard through their representatives. At the most basic level, this happens through elections: voters can hold politicians accountable by throwing them out of office. But this is a crude tool, as elections occur infrequently and there are many issues that voters may care about.</p><p>How do we ensure politicians are responsive in between elections? One answer to this is through pressure emanating from the media.</p>
+<div class="discuss" id="d1"><h2>DISCUSS</h2></div>
+</section>
+
+<section class="screen">
+<p>When the media raises questions or concerns about different areas of policy, politicians may feel some pressure to respond to this. Maybe they think that this will affect their next election. Or maybe they don’t like to be embarrassed. Or maybe being seen as ineffective will prevent them from making progress in other areas that require coalition building, because other politicians don’t want to be seen working with ineffective or embarrassing colleagues.</p>
+<div class="discuss" id="d2"><h2>DISCUSS</h2></div>
+</section>
+
+<section class="screen">
+<p>What the media chooses to focus on may be a reflection of many factors: the biases of their owners or advertisers, real-world events that are hard to ignore, competition with other media houses, vocal pressure from organized interest groups, and so on.</p><p>Another important factor is the capacity of the media to understand and cover technical areas, from science and medicine, to finance and budgets. If the media does not understand these areas, they will miss opportunities to cover them and struggle to identify the most important issues. The media also doesn’t like to be embarrassed by people saying it got things wrong, so it might avoid complex topics.</p>
+</section>
+
+<section class="screen">
+<p>In 2012, IBP Kenya determined that the media was doing a poor job of covering the most important trade-offs during the budget process. These included questions about whether more money should be spent on health services or energy, but also questions about how much money different parts of the country should receive. The organization considered two major possibilities:</p><ul><li>The first was that the media was committed to getting the story right, but lacked the capacity to understand technical budget debates and so failed to cover them.</li><li>The other was that the media lacked proper incentives to get the story right, and was therefore sloppy and unaccountable, unbothered by the poor quality of its reporting.</li></ul>
+<div class="discuss" id="d4"><h2>DISCUSS</h2></div>
+</section>
+
+<section class="screen">
+<p>The organization initially concluded that the problem was capacity. To address this, they began offering media training in 2015. After an initial attempt to go it alone, they teamed up with a media and communications non-profit (Twaweza Communications) in 2016 to organize a series of trainings for journalists from around the country. The team visited 7 counties and spent many hours engaging journalists in conversations and exercises related to budget literacy. Sessions were also organized in-house in Nairobi at a couple of the large media houses to talk about budget basics.</p><p>This approach yielded modest gains at best. A few journalists from the cohort went on to write more and better stories about local budgets. Most carried on as before, showing little impact of the trainings.</p>
+</section>
+
+<section class="screen">
+<p>Eventually, the organization decided to try a different approach, more consistent with the alternative theory of change. Rather than focus on capacity, they would focus on incentives. How could the organization help shift incentives for the media? To some extent, the media was just like other people or organizations: they could be moved by embarrassment, or motivated by a desire to look good or receive credit, or to access new business.</p><p>IBP Kenya eventually decided to form a partnership with <a href="https://codeforafrica.org/" target="_blank" rel="noopener">Code for Africa</a>, a regional organization that tried to build coding skills, and bring coders together to develop products in the public interest. Together, they started a fact-checking service that began monitoring what the media and policymakers were saying about the budget, and assessing those claims for accuracy.</p><p>You can read more about Pesacheck <a href="https://internationalbudget.org/pesacheck-building-new-media-culture-kenya-around-budget-stories/" target="_blank" rel="noopener">here</a>.</p>
+</section>
+
+<section class="screen">
+<p>The new approach yielded some immediate gains. For example, IBP Kenya started to notice that media houses would correct online versions of their articles when these were flagged as erroneous by Pesacheck. Though media houses would rarely acknowledge Pesacheck, it was clear that they were worried that someone was pointing out their errors. Some media houses also reached out to Pesacheck to see if we could train their journalists, and some in-house training was offered. While this effect may have waned over time, it was an important step in changing the culture of impunity that media houses operated in. Furthermore, after Pesacheck was launched, new fact-checking initiatives were also launched, some by media houses themselves.</p>
+<div class="discuss" id="d7"><h2>DISCUSS</h2></div>
+</section>
+
+<section class="screen final">
+<h2 style="margin-top:0">Review and send your notes</h2>
+<p>Add your name, check your notes below, then send them to your instructor.</p>
+<label for="nm">Your name</label>
+<input type="text" id="nm" autocomplete="name" placeholder="First and last name">
+<label for="sum">Your notes</label>
+<textarea id="sum" readonly></textarea>
+<div class="row">
+  <a class="btn" id="mail" href="#" target="_blank" rel="noopener">✉️ Email my notes to my instructor</a>
+  <button class="ghost" id="copy" type="button">Copy notes</button>
+</div>
+<div id="msg" role="status"></div>
+<p class="small">The email button opens a draft in your email app, already addressed. You need to press Send yourself. If nothing opens, use “Copy notes” and email them to <span id="em"></span>.</p>
+</section>
+
+<nav>
+  <button id="back" class="ghost" type="button">← Back</button>
+  <button id="next" type="button">Next →</button>
+</nav>
+</main>
+
+<script>
+(function(){
+var INSTRUCTOR_EMAIL="jasonlakin@snuchennai.edu.in";
+var SUBJECT="Case Study 3 notes";
+var DUR=[0, 600, 600, 180, 600, 180, 180, 600], TITLE="Case Study 3: Media Matters";
+var PROMPTS=[
+ {"k": "s1a", "sc": 1, "q": "Why might politicians care about the media, if they do?"},
+ {"k": "s2a", "sc": 2, "q": "What affects how the media reports? What kinds of issues do they take up?"},
+ {"k": "s4a", "sc": 4, "q": "Which of these do you think was more likely?"},
+ {"k": "s4b", "sc": 4, "q": "Is there another possibility besides these two options that IBP Kenya may have missed?"},
+ {"k": "s7a", "sc": 7, "q": "Do you think that capacity building requested by a media house might be different from capacity building offered by an organization like IBP/Pesacheck? Why or why not?"}
+];
+var $=function(i){return document.getElementById(i)};
+var screens=[].slice.call(document.querySelectorAll(".screen"));
+var N=screens.length, LAST=N-1, cur=0;
+var left=DUR.slice();
+var notes={}, name="";
+try{var s=JSON.parse(localStorage.getItem("cs3v2")||"{}");notes=s.n||{};name=s.name||"";}catch(e){}
+function save(){try{localStorage.setItem("cs3v2",JSON.stringify({n:notes,name:name}))}catch(e){}}
+
+PROMPTS.forEach(function(p){
+  var box=$("d"+p.sc);
+  var q=document.createElement("p");q.className="q";q.textContent=p.q;
+  var t=document.createElement("textarea");t.placeholder="Type your notes here…";t.setAttribute("aria-label",p.q);
+  t.value=notes[p.k]||"";
+  t.addEventListener("input",function(){notes[p.k]=t.value;save();});
+  box.appendChild(q);if(p.h){var hd=document.createElement("div");hd.innerHTML=p.h;box.appendChild(hd);}box.appendChild(t);
+});
+$("nm").value=name;
+$("nm").addEventListener("input",function(){name=$("nm").value;save();build();});
+$("em").textContent=INSTRUCTOR_EMAIL;
+
+function build(){
+  var out=TITLE+"\nStudent: "+(name||"(name not entered)")+"\n";
+  PROMPTS.forEach(function(p){
+    out+="\nScreen "+p.sc+" – "+p.q+"\n"+((notes[p.k]||"").trim()||"(no notes)")+"\n";
+  });
+  $("sum").value=out;
+  $("mail").href="mailto:"+INSTRUCTOR_EMAIL+"?subject="+encodeURIComponent(SUBJECT+(name?" – "+name:""))+"&body="+encodeURIComponent(out);
+}
+
+function fmt(s){return Math.floor(s/60)+":"+("0"+(s%60)).slice(-2)}
+function paint(){
+  var t=$("timer");
+  if(!DUR[cur]){t.style.display="none";$("alert").classList.remove("on");return;}
+  t.style.display="";
+  var r=Math.ceil(left[cur]);
+  t.textContent=fmt(r);
+  t.className=r<=0?"zero":(r<=60?"low":"");
+  $("alert").classList.toggle("on",r<=0);
+}
+function show(i){
+  cur=i;
+  screens.forEach(function(s,j){s.classList.toggle("on",j===i)});
+  $("pos").textContent=i===LAST?"Send your notes":"Screen "+i+" of "+(LAST-1);
+  $("pb").style.width=((i+1)/N*100)+"%";
+  $("back").disabled=i===0;
+  $("next").style.display=i===LAST?"none":"";
+  if(i===LAST)build();
+  paint();
+  window.scrollTo(0,0);
+}
+$("next").onclick=function(){if(cur<LAST)show(cur+1)};
+$("back").onclick=function(){if(cur>0)show(cur-1)};
+
+var last=Date.now();
+setInterval(function(){
+  var now=Date.now(),d=(now-last)/1000;last=now;
+  if(cur<LAST&&left[cur]>0){left[cur]=Math.max(0,left[cur]-d);}
+  paint();
+},250);
+
+$("copy").onclick=function(){
+  var txt=$("sum").value,ok=function(){$("msg").textContent="Copied. Paste it into an email to "+INSTRUCTOR_EMAIL+"."};
+  function fb(){try{$("sum").removeAttribute("readonly");$("sum").select();document.execCommand("copy");$("sum").setAttribute("readonly","");ok();}catch(e){$("msg").textContent="Select the text above and copy it manually."}}
+  try{navigator.clipboard.writeText(txt).then(ok,fb)}catch(e){fb()}
+};
+show(0);
+})();
+</script>
+</body>
+</html>
